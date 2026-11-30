@@ -287,10 +287,9 @@ window.PortfolioShell = (function buildPortfolioShell() {
       '          <span class="brand-mark" aria-hidden="true">&gt;_</span>' +
       '          <span>' + escapeHtml(profile.fullName) + " (" + escapeHtml(profile.handle) + ")</span>" +
       "        </a>" +
-      '        <p style="font-size:var(--text-sm);max-width:38ch;">' +
+      '        <p style="font-size:var(--text-sm);max-width:38ch;margin-bottom:0;">' +
       "          Second-year Computer Science student at UTeM. I've used Linux for over five years and write small tools for it." +
       "        </p>" +
-      '        <div class="badge badge-success"><span class="status-dot" aria-hidden="true"></span>Looking for an internship</div>' +
       "      </div>" +
       "      <div>" +
       '        <div class="footer-heading">Pages</div>' +
@@ -486,7 +485,7 @@ window.PortfolioShell = (function buildPortfolioShell() {
         group: "Actions",
         label: "Copy email address (looicyun@gmail.com)",
         meta: "Contact",
-        keywords: "copy email mail contact internship",
+        keywords: "copy email mail contact",
         run: function copyEmailAction() {
           copyToClipboard(window.PortfolioData.PROFILE_INFO.email, "Copied looicyun@gmail.com");
           closeModal("command-palette-modal");

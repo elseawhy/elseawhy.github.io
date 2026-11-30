@@ -231,9 +231,9 @@ window.PortfolioData = (function buildPortfolioData() {
       question: "What do you work with?",
       answer: "Linux and Bash are my strongest. I also have experience with Rust, C++, Java, SQL, REST APIs, Git, Docker, Oracle Cloud (Plex, Tailscale, Technitium DNS) and AWS web hosting."
     },
-    internship: {
-      question: "Are you looking for an internship?",
-      answer: "Yes. I'm in my second year at UTeM and interested in Linux, systems, infrastructure or backend roles. Email me at looicyun@gmail.com."
+    servers: {
+      question: "What servers have you hosted?",
+      answer: "I started on a Raspberry Pi 3B+ in 2019 with Docker containers. Later I ran a Linux server on Oracle Cloud with Plex Media Server (for streaming music), Tailscale and Technitium DNS, and I've also used AWS for web hosting."
     },
     github: {
       question: "Where can I see your code?",
