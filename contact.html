@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — elseawhy</title>
+  <meta name="description" content="Contact Looi Ching Yun (elseawhy) by email or on GitHub." />
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body id="top" data-page="contact">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div id="site-header-host"></div>
+  <div id="context-bar-host"></div>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <div>
+          <div class="eyebrow">Contact</div>
+          <h1>Get in touch</h1>
+          <p class="lead" style="margin:0;">
+            If you want to talk about an internship, a project or anything on my GitHub, send me an email or use the form below.
+          </p>
+        </div>
+        <div class="badge badge-success">
+          <span class="status-dot" aria-hidden="true"></span>
+          looicyun@gmail.com
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container contact-grid">
+        <!-- Left: Form -->
+        <div class="card">
+          <div class="eyebrow">Message</div>
+          <h2>Send me an email</h2>
+          <p style="font-size:var(--text-sm);">
+            Fields with <span class="required-star">*</span> are required.
+          </p>
+
+          <form id="contact-form" novalidate>
+            <div class="form-field">
+              <label class="form-label" for="sender-name">
+                <span>Your name <span class="required-star" aria-hidden="true">*</span></span>
+              </label>
+              <input id="sender-name" class="form-input" type="text" required minlength="2" placeholder="Your name" autocomplete="name" />
+              <span class="field-error" id="error-sender-name" role="alert"></span>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="sender-email">
+                <span>Your email <span class="required-star" aria-hidden="true">*</span></span>
+              </label>
+              <input id="sender-email" class="form-input" type="email" required placeholder="you@example.com" autocomplete="email" />
+              <span class="field-error" id="error-sender-email" role="alert"></span>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="inquiry-topic">
+                <span>What is this about?</span>
+              </label>
+              <select id="inquiry-topic" class="form-select">
+                <option value="Internship">Internship</option>
+                <option value="Job">Job</option>
+                <option value="GitHub / Project">GitHub / Project</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="inquiry-message">
+                <span>Message <span class="required-star" aria-hidden="true">*</span></span>
+                <span class="field-hint font-mono" id="message-char-count">0 / 600</span>
+              </label>
+              <textarea id="inquiry-message" class="form-textarea" rows="5" maxlength="600" required placeholder="Write your message..."></textarea>
+              <span class="field-error" id="error-inquiry-message" role="alert"></span>
+            </div>
+
+            <button type="submit" class="button button-primary">Prepare email &rarr;</button>
+          </form>
+
+          <div id="form-status-box" class="card" style="margin-top:1.25rem;background:var(--status-success-soft);border-color:rgba(52,211,153,0.4);" hidden></div>
+        </div>
+
+        <!-- Right: Direct Channels + Quick Q&A -->
+        <div style="display:grid;gap:var(--space-5);">
+          <div class="card">
+            <div class="eyebrow">Details</div>
+            <h2 style="font-size:var(--text-xl);">Where to find me</h2>
+            <ul class="facts-list" style="margin-bottom:1.25rem;">
+              <li><span class="facts-label">Name</span><span>Looi Ching Yun</span></li>
+              <li><span class="facts-label">GitHub</span><a href="https://github.com/elseawhy" target="_blank" rel="noopener noreferrer">github.com/elseawhy</a></li>
+              <li><span class="facts-label">Email</span><a href="mailto:looicyun@gmail.com">looicyun@gmail.com</a></li>
+              <li><span class="facts-label">University</span><span>UTeM (Year 2, CS Networking)</span></li>
+              <li><span class="facts-label">Location</span><span>Malaysia</span></li>
+            </ul>
+            <div class="button-group">
+              <button type="button" class="button button-secondary button-sm" data-action="copy-email">Copy email</button>
+              <a class="button button-ghost button-sm" href="https://github.com/elseawhy" target="_blank" rel="noopener noreferrer">Open GitHub &nearr;</a>
+            </div>
+          </div>
+
+          <section class="card" id="quick-ask">
+            <div class="eyebrow">Q&amp;A</div>
+            <h2 style="font-size:var(--text-xl);margin-bottom:0.35rem;">Common questions</h2>
+            <p style="font-size:var(--text-xs);margin-bottom:0.9rem;">Click a question below to see the answer.</p>
+            <div class="chat-log" id="quick-ask-log" role="log" aria-live="polite">
+              <div class="chat-bubble chat-bubble-bot">
+                Click any question below.
+              </div>
+            </div>
+            <div class="chat-prompts">
+              <button type="button" class="filter-chip" data-faq-key="linux">How did you get into Linux?</button>
+              <button type="button" class="filter-chip" data-faq-key="stack">What do you work with?</button>
+              <button type="button" class="filter-chip" data-faq-key="internship">Looking for an internship?</button>
+              <button type="button" class="filter-chip" data-faq-key="github">Where can I see your code?</button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-host"></div>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/shell.js" defer></script>
+  <script src="js/interactions.js" defer></script>
+</body>
+</html>

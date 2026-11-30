@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Qualities &amp; Skills — elseawhy</title>
+  <meta name="description" content="How Looi Ching Yun (elseawhy) works and what tools and languages he uses: Linux, Bash, C++, Java, SQL, Rust, Git and Docker." />
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body id="top" data-page="qualities">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div id="site-header-host"></div>
+  <div id="context-bar-host"></div>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <div>
+          <div class="eyebrow">Qualities &amp; skills</div>
+          <h1>How I work and what I know</h1>
+          <p class="lead" style="margin:0;">
+            A straightforward look at how I solve problems and how comfortable I am with each tool and language I use.
+          </p>
+        </div>
+        <a class="button button-primary button-sm" href="contact.html">Contact me &rarr;</a>
+      </div>
+    </section>
+
+    <!-- Personal Qualities -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">Qualities</div>
+            <h2 style="margin-bottom:0.35rem;">How I approach work</h2>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <span class="badge badge-accent" style="margin-bottom:0.75rem;">01</span>
+            <h3>I learn by trying things</h3>
+            <p style="font-size:var(--text-sm);margin:0;">
+              Most of what I know about Linux came from setting it up myself — starting with WSL in 2018, running a Raspberry Pi 3B+ in 2019, breaking things and fixing them.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="badge badge-amber" style="margin-bottom:0.75rem;">02</span>
+            <h3>I fix my own annoyances</h3>
+            <p style="font-size:var(--text-sm);margin:0;">
+              If something in my setup bothers me, I write a script or contribute a fix for it. That's how <code>lazy</code>, <code>krabby</code>, <code>xdg-mimic</code> and my PRs to <code>flyline</code> started.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="badge badge-success" style="margin-bottom:0.75rem;">03</span>
+            <h3>I keep things light</h3>
+            <p style="font-size:var(--text-sm);margin:0;">
+              I prefer small scripts with few dependencies over large programs that do too much. In <code>anifuzz</code> and <code>lazy</code>, most of the work was removing code I didn't need.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="badge badge-accent" style="margin-bottom:0.75rem;">04</span>
+            <h3>I care about speed</h3>
+            <p style="font-size:var(--text-sm);margin:0;">
+              I like tools that respond right away — reading <code>/proc</code> directly in <code>mem</code>, or tuning compiler flags in <code>krabby</code> to get faster binaries.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="badge badge-amber" style="margin-bottom:0.75rem;">05</span>
+            <h3>I document what I release</h3>
+            <p style="font-size:var(--text-sm);margin:0;">
+              When I put a tool on GitHub, I write a clear README and, for tools like <code>krabby</code> and <code>lazy</code>, a man page and tab completion so it's easy to use.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="badge badge-success" style="margin-bottom:0.75rem;">06</span>
+            <h3>I'm honest about what I know</h3>
+            <p style="font-size:var(--text-sm);margin:0;">
+              Linux and Bash are my strongest areas. With C++, Java, SQL and Rust, I have a solid start from class and personal projects, and I'm still learning more every semester.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills by level (Strong / Comfortable / Learning) -->
+    <section class="section-tight">
+      <div class="container grid-2" style="align-items:start;">
+        <!-- Left: Filterable Skills List -->
+        <div class="card">
+          <div class="eyebrow">Skills</div>
+          <h2 style="margin-bottom:0.75rem;">Tools and languages</h2>
+          <div class="filter-chips" role="group" aria-label="Filter skills by level" style="margin-bottom:1rem;">
+            <button type="button" class="filter-chip" data-skill-filter="all" aria-pressed="true">All (8)</button>
+            <button type="button" class="filter-chip" data-skill-filter="strong" aria-pressed="false">Strong</button>
+            <button type="button" class="filter-chip" data-skill-filter="comfortable" aria-pressed="false">Comfortable</button>
+          </div>
+          <div id="skills-bars-list"></div>
+        </div>
+
+        <!-- Right: Plain summary -->
+        <div style="display:grid;gap:var(--space-5);">
+          <div class="card">
+            <div class="eyebrow">Summary</div>
+            <h2 style="margin-bottom:0.5rem;">Where I stand</h2>
+            <p style="font-size:var(--text-sm);">
+              Instead of guessing percentages, I group what I use by how well I know it:
+            </p>
+            <ul class="facts-list">
+              <li>
+                <span class="facts-label">Strong</span>
+                <span>Linux (CachyOS, Labwc), Bash</span>
+              </li>
+              <li>
+                <span class="facts-label">Comfortable</span>
+                <span>Rust, C++, Java, SQL, REST APIs, Git, Docker, Oracle Cloud &amp; AWS</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="eyebrow">Quick facts</div>
+            <h3 style="margin-bottom:0.6rem;">At a glance</h3>
+            <ul class="facts-list">
+              <li><span class="facts-label">Daily OS</span><span>CachyOS + Labwc</span></li>
+              <li><span class="facts-label">Top projects</span><span>lazy &amp; krabby</span></li>
+              <li><span class="facts-label">Cloud &amp; servers</span><span>Oracle Cloud, AWS, Docker</span></li>
+              <li><span class="facts-label">Degree</span><span>CS (Computer Networking) at UTeM</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-host"></div>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/shell.js" defer></script>
+  <script src="js/interactions.js" defer></script>
+</body>
+</html>

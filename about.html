@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — elseawhy</title>
+  <meta name="description" content="About Looi Ching Yun (elseawhy) — second-year Computer Science (Computer Networking) student at UTeM and daily Linux user for over five years." />
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body id="top" data-page="about">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div id="site-header-host"></div>
+  <div id="context-bar-host"></div>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <div>
+          <div class="eyebrow">About</div>
+          <h1>About me</h1>
+          <p class="lead" style="margin:0;">
+            I'm a second-year Computer Science (Computer Networking) student at UTeM. I've been using Linux for over five years.
+          </p>
+        </div>
+        <div class="button-group no-print">
+          <button type="button" class="button button-primary button-sm" onclick="window.print()">Print page</button>
+          <a class="button button-secondary button-sm" href="contact.html">Contact me &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container profile-grid">
+        <!-- Left Personal Summary Card -->
+        <aside class="card">
+          <div class="avatar-frame">
+            <img src="assets/images/avatar.png" alt="elseawhy GitHub avatar" />
+          </div>
+          <h2 style="font-size: var(--text-xl); margin-bottom: 0.25rem;">Looi Ching Yun</h2>
+          <p class="font-mono" style="font-size: var(--text-xs); color: var(--accent-primary); margin-bottom: 1rem;">
+            @elseawhy
+          </p>
+          <ul class="facts-list">
+            <li><span class="facts-label">University</span><span>UTeM</span></li>
+            <li><span class="facts-label">Course</span><span>CS (Computer Networking)</span></li>
+            <li><span class="facts-label">Year</span><span>Year 2</span></li>
+            <li><span class="facts-label">Daily OS</span><span>CachyOS + Labwc</span></li>
+            <li><span class="facts-label">Email</span><a href="mailto:looicyun@gmail.com">looicyun@gmail.com</a></li>
+            <li><span class="facts-label">GitHub</span><a href="https://github.com/elseawhy" target="_blank" rel="noopener noreferrer">github.com/elseawhy</a></li>
+          </ul>
+          <div class="button-group" style="margin-top: 1.25rem;">
+            <button type="button" class="button button-secondary button-sm" data-action="copy-email" style="width:100%;">
+              Copy email
+            </button>
+          </div>
+        </aside>
+
+        <!-- Right Bio + Interactive Stack Tabs -->
+        <div style="display:grid;gap:var(--space-5);">
+          <article class="card">
+            <div class="eyebrow">Background</div>
+            <h2>How I got here</h2>
+            <p>
+              I'm in my second year studying <strong>Bachelor of Computer Science (Computer Networking)</strong> at <strong>Universiti Teknikal Malaysia Melaka (UTeM)</strong>. Before UTeM, I attended <strong>SMK Anderson, Ipoh</strong> for both secondary school and STPM.
+            </p>
+            <p>
+              Linux is what I know best. I first tried it through WSL around 2018 when I got my first laptop. In 2019 I got a Raspberry Pi 3B+ and started playing with self-hosting, Docker and home servers, and not long after that I began dual-booting Linux and Windows on my laptop. Later on I dropped Windows altogether, and these days I run <strong>CachyOS</strong> with <strong>Labwc</strong>.
+            </p>
+            <p style="margin:0;">
+              On GitHub (<code>@elseawhy</code>), my two main projects are <code>lazy</code> (a directory and file frecency tracker for Bash and Zsh) and <code>krabby</code> (a wrapper around Cargo that tunes native Rust builds and updates installed crates). I've also contributed a lot to <code>flyline</code>, a Rust readline replacement for Bash. Alongside Linux and Bash, I have experience with <strong>C++, Rust, Java, SQL, REST APIs, Git, Oracle Cloud and AWS</strong>.
+            </p>
+          </article>
+
+          <!-- Interactive Tabs -->
+          <section class="card">
+            <div class="eyebrow">What I use</div>
+            <h2 style="margin-bottom: 0.75rem;">Tools and languages</h2>
+            <div class="tab-list" role="tablist" aria-label="Tools and languages">
+              <button type="button" class="tab-button" role="tab" id="tab-linux" aria-controls="panel-linux" aria-selected="true" tabindex="0">Linux &amp; Bash</button>
+              <button type="button" class="tab-button" role="tab" id="tab-compiled" aria-controls="panel-compiled" aria-selected="false" tabindex="-1">C++ &amp; Rust</button>
+              <button type="button" class="tab-button" role="tab" id="tab-app" aria-controls="panel-app" aria-selected="false" tabindex="-1">Java, SQL &amp; APIs</button>
+              <button type="button" class="tab-button" role="tab" id="tab-git" aria-controls="panel-git" aria-selected="false" tabindex="-1">Servers &amp; Cloud</button>
+            </div>
+
+            <div class="tab-panel" id="panel-linux" role="tabpanel" aria-labelledby="tab-linux">
+              <h3>Linux and Bash</h3>
+              <p>This is my strongest area. After more than five years on Linux, I'm comfortable in the shell, writing Bash scripts, reading from <code>/proc</code>, and setting up lightweight Wayland desktops like Labwc with launchers such as <code>fuzzel</code>.</p>
+              <ul class="tag-list">
+                <li>CachyOS</li><li>Labwc</li><li>Bash</li><li>/proc</li><li>XDG MIME</li><li>fuzzel</li>
+              </ul>
+            </div>
+
+            <div class="tab-panel" id="panel-compiled" role="tabpanel" aria-labelledby="tab-compiled" hidden>
+              <h3>C++ and Rust</h3>
+              <p>I use C++ in my university classes and work with Rust on open-source tooling — contributing to <code>flyline</code> and writing <code>krabby</code> to tune Cargo compiler and linker flags.</p>
+              <ul class="tag-list">
+                <li>C++</li><li>Rust</li><li>Cargo</li><li>Clang / LLVM</li><li>lld</li>
+              </ul>
+            </div>
+
+            <div class="tab-panel" id="panel-app" role="tabpanel" aria-labelledby="tab-app" hidden>
+              <h3>Java, SQL and REST APIs</h3>
+              <p>Through my coursework at UTeM and personal projects, I've worked with object-oriented programming in Java, designed relational database tables and queries in SQL, and built with REST APIs.</p>
+              <ul class="tag-list">
+                <li>Java</li><li>OOP</li><li>SQL</li><li>REST APIs</li><li>Relational databases</li>
+              </ul>
+            </div>
+
+            <div class="tab-panel" id="panel-git" role="tabpanel" aria-labelledby="tab-git" hidden>
+              <h3>Self-hosting, Oracle Cloud and AWS</h3>
+              <p>I started self-hosting with Docker on a Raspberry Pi 3B+ in 2019. Since then, I've hosted a Linux server on <strong>Oracle Cloud</strong> running <strong>Plex Media Server</strong> (to stream music), <strong>Tailscale</strong> and <strong>Technitium DNS</strong>, and I also have experience with <strong>AWS web hosting</strong> and daily Git workflows.</p>
+              <ul class="tag-list">
+                <li>Oracle Cloud</li><li>AWS</li><li>Plex</li><li>Tailscale</li><li>Technitium DNS</li><li>Docker</li><li>Git</li>
+              </ul>
+            </div>
+          </section>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="eyebrow">Next step</div>
+              <h3 style="margin-bottom:0.5rem;">Internship</h3>
+              <p style="margin:0;font-size:var(--text-sm);">
+                I'm looking for an internship where I can put my Linux background to good use — whether that's in systems, infrastructure, networking or backend work.
+              </p>
+            </div>
+            <div class="card">
+              <div class="eyebrow">How I like to build</div>
+              <h3 style="margin-bottom:0.5rem;">Small and simple</h3>
+              <p style="margin:0;font-size:var(--text-sm);">
+                If a 60-line Bash script solves the problem cleanly without extra dependencies, I'd rather write that than pull in a heavy framework.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-host"></div>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/shell.js" defer></script>
+  <script src="js/interactions.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+/* ==========================================================================
+   Design Tokens — Systems Developer Editorial Theme
+   Consistent typography, WCAG-compliant dark/light/high-contrast palettes
+   ========================================================================== */
+
+:root {
+  /* Typography */
+  --font-display: "Space Grotesk", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Dynamic Text Scale (adjustable via Accessibility Lab) */
+  --text-scale: 1;
+  --text-xs: calc(0.75rem * var(--text-scale));
+  --text-sm: calc(0.875rem * var(--text-scale));
+  --text-base: calc(1rem * var(--text-scale));
+  --text-lg: calc(1.125rem * var(--text-scale));
+  --text-xl: calc(1.3125rem * var(--text-scale));
+  --text-2xl: calc(1.65rem * var(--text-scale));
+  --text-3xl: calc(2.25rem * var(--text-scale));
+  --text-hero: clamp(2.25rem, 4.4vw, 3.6rem);
+
+  /* Dark Theme (Default — Obsidian Slate) */
+  --surface-canvas: #0b0f14;
+  --surface-subtle: #10161e;
+  --surface-card: #131b24;
+  --surface-elevated: #192430;
+  --surface-terminal: #090d12;
+  --surface-glass: rgba(11, 15, 20, 0.84);
+
+  --border-subtle: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(148, 163, 184, 0.32);
+  --border-accent: rgba(45, 212, 191, 0.45);
+
+  --ink-primary: #edf2f7;
+  --ink-secondary: #a7b6c8;
+  --ink-muted: #7c8ea4;
+  --ink-inverse: #071214;
+
+  --accent-primary: #2dd4bf;
+  --accent-primary-hover: #5eead4;
+  --accent-primary-soft: rgba(45, 212, 191, 0.13);
+  --accent-secondary: #f59e0b;
+  --accent-secondary-soft: rgba(245, 158, 11, 0.14);
+
+  --status-success: #34d399;
+  --status-success-soft: rgba(52, 211, 153, 0.15);
+  --status-error: #fb7185;
+  --status-error-soft: rgba(251, 113, 133, 0.16);
+  --status-info: #38bdf8;
+  --status-info-soft: rgba(56, 189, 248, 0.15);
+
+  /* Spacing Scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 0 0 1px rgba(45, 212, 191, 0.28), 0 10px 30px rgba(45, 212, 191, 0.1);
+
+  /* Layout */
+  --container-max: 1180px;
+  --header-height: 68px;
+
+  /* Motion */
+  --duration-fast: 140ms;
+  --duration-normal: 240ms;
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Focus Ring */
+  --focus-ring: 0 0 0 3px rgba(45, 212, 191, 0.45);
+}
+
+/* Light Theme (Paper Editorial) */
+html[data-theme="light"] {
+  --surface-canvas: #f6f8fb;
+  --surface-subtle: #edf2f7;
+  --surface-card: #ffffff;
+  --surface-elevated: #f8fafc;
+  --surface-terminal: #0e151f;
+  --surface-glass: rgba(246, 248, 251, 0.88);
+
+  --border-subtle: rgba(15, 23, 42, 0.11);
+  --border-strong: rgba(15, 23, 42, 0.24);
+  --border-accent: rgba(15, 118, 110, 0.42);
+
+  --ink-primary: #0f172a;
+  --ink-secondary: #334155;
+  --ink-muted: #526277;
+  --ink-inverse: #ffffff;
+
+  --accent-primary: #0f766e;
+  --accent-primary-hover: #115e59;
+  --accent-primary-soft: rgba(15, 118, 110, 0.1);
+  --accent-secondary: #b45309;
+  --accent-secondary-soft: rgba(180, 83, 9, 0.11);
+
+  --status-success: #047857;
+  --status-success-soft: rgba(4, 120, 87, 0.12);
+  --status-error: #be123c;
+  --status-error-soft: rgba(190, 18, 60, 0.11);
+  --status-info: #0369a1;
+  --status-info-soft: rgba(3, 105, 161, 0.12);
+
+  --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 24px 56px rgba(15, 23, 42, 0.14);
+  --shadow-glow: 0 0 0 1px rgba(15, 118, 110, 0.24), 0 10px 24px rgba(15, 118, 110, 0.09);
+  --focus-ring: 0 0 0 3px rgba(15, 118, 110, 0.35);
+}
+
+/* High Contrast Accessibility Mode */
+html[data-contrast="high"] {
+  --border-subtle: var(--ink-primary);
+  --border-strong: var(--accent-primary);
+}
+
+html[data-contrast="high"][data-theme="dark"],
+html[data-contrast="high"]:not([data-theme="light"]) {
+  --surface-canvas: #000000;
+  --surface-subtle: #050505;
+  --surface-card: #0a0a0a;
+  --surface-elevated: #111111;
+  --ink-primary: #ffffff;
+  --ink-secondary: #f1f5f9;
+  --ink-muted: #cbd5e1;
+  --accent-primary: #5eead4;
+  --accent-secondary: #fbbf24;
+}
+
+html[data-contrast="high"][data-theme="light"] {
+  --surface-canvas: #ffffff;
+  --surface-subtle: #f1f5f9;
+  --surface-card: #ffffff;
+  --surface-elevated: #f8fafc;
+  --ink-primary: #000000;
+  --ink-secondary: #0f172a;
+  --ink-muted: #1e293b;
+  --accent-primary: #065f46;
+  --accent-secondary: #92400e;
+}
+
+/* Font Scale Presets */
+html[data-font-scale="small"] {
+  --text-scale: 0.94;
+}
+html[data-font-scale="normal"] {
+  --text-scale: 1;
+}
+html[data-font-scale="large"] {
+  --text-scale: 1.1;
+}
+html[data-font-scale="xlarge"] {
+  --text-scale: 1.18;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-normal: 0ms;
+  }
+}
+
+html[data-reduced-motion="true"] {
+  --duration-fast: 0ms;
+  --duration-normal: 0ms;
+  scroll-behavior: auto;
+}

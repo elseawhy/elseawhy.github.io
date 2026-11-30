@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects — elseawhy</title>
+  <meta name="description" content="Public GitHub repositories by Looi Ching Yun (elseawhy): krabby, xdg-mimic, mem, lazy, anifuzz, flyline and patreon-dl." />
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body id="top" data-page="projects">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div id="site-header-host"></div>
+  <div id="context-bar-host"></div>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <div>
+          <div class="eyebrow">Projects</div>
+          <h1>My GitHub repositories</h1>
+          <p class="lead" style="margin:0;">
+            Everything here is on my public GitHub at <code>github.com/elseawhy</code> — led by my top two projects (<code>lazy</code> and <code>krabby</code>) and my Rust contributions to <code>flyline</code>.
+          </p>
+        </div>
+        <a class="button button-primary button-sm" href="https://github.com/elseawhy?tab=repositories" target="_blank" rel="noopener noreferrer">
+          github.com/elseawhy &nearr;
+        </a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- Filter & Search Toolbar -->
+        <div class="filter-toolbar">
+          <div class="filter-chips" role="group" aria-label="Filter repositories">
+            <button type="button" class="filter-chip" data-project-filter="all" aria-pressed="true">All (7)</button>
+            <button type="button" class="filter-chip" data-project-filter="original" aria-pressed="false">My tools (4)</button>
+            <button type="button" class="filter-chip" data-project-filter="fork" aria-pressed="false">Forks &amp; contributions (3)</button>
+            <button type="button" class="filter-chip" data-project-filter="shell" aria-pressed="false">Bash / Shell (5)</button>
+            <button type="button" class="filter-chip" data-project-filter="rust-ts" aria-pressed="false">Rust &amp; TypeScript (2)</button>
+          </div>
+          <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+            <span id="projects-count" class="font-mono" style="font-size:var(--text-xs);color:var(--ink-muted);" aria-live="polite">
+              7 of 7 repositories
+            </span>
+            <div class="search-field">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <label class="skip-link" for="projects-search">Search repositories</label>
+              <input id="projects-search" type="search" placeholder="Search repositories..." autocomplete="off" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Dynamic GitHub Project Cards Grid -->
+        <div class="grid-3" id="projects-grid"></div>
+
+        <!-- Bottom note -->
+        <div class="card" style="margin-top:var(--space-6);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem;border-color:var(--border-accent);">
+          <div>
+            <div class="eyebrow">Get in touch</div>
+            <h2 style="margin-bottom:0.35rem;">Questions about any of these?</h2>
+            <p style="margin:0;max-width:62ch;font-size:var(--text-sm);">
+              Feel free to open an issue on GitHub or send me an email if you want to talk about any of my scripts or an internship role.
+            </p>
+          </div>
+          <a class="button button-primary" href="contact.html">Contact me &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Project Detail Modal -->
+  <div class="modal-backdrop" id="project-detail-modal" role="dialog" aria-modal="true" aria-labelledby="project-modal-title">
+    <div class="modal-panel modal-panel-wide">
+      <div class="modal-header">
+        <div>
+          <div class="eyebrow" style="margin-bottom:0.2rem;">Repository</div>
+          <h3 id="project-modal-title" style="margin:0;">Details</h3>
+        </div>
+        <button type="button" class="icon-button" data-close-modal="project-detail-modal" aria-label="Close">&times; Close</button>
+      </div>
+      <div class="modal-body" id="project-modal-body"></div>
+    </div>
+  </div>
+
+  <div id="site-footer-host"></div>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/shell.js" defer></script>
+  <script src="js/interactions.js" defer></script>
+</body>
+</html>
