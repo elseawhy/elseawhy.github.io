@@ -60,7 +60,7 @@ window.PortfolioData = (function buildPortfolioData() {
     fullName: "Looi Ching Yun",
     handle: "elseawhy",
     institution: "Universiti Teknikal Malaysia Melaka (UTeM)",
-    programme: "Bachelor of Computer Science (Computer Networking)",
+    programme: "Bachelor of Computer Science, majoring in networking",
     yearOfStudy: "Second year",
     location: "Malaysia",
     email: "looicyun@gmail.com",

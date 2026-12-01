@@ -1,6 +1,6 @@
 # elseawhy.github.io
 
-Personal portfolio website for **Looi Ching Yun (`@elseawhy`)** — second-year Bachelor of Computer Science (Computer Networking) student at **UTeM**.
+Personal portfolio website for **Looi Ching Yun (`@elseawhy`)** — second-year Bachelor of Computer Science student at **UTeM**, majoring in networking.
 
 ## Pages
 
