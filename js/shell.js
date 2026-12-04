@@ -200,7 +200,7 @@ window.PortfolioShell = (function buildPortfolioShell() {
       navLinksMarkup +
       "    </nav>" +
       '    <div class="header-actions">' +
-      '      <button type="button" class="icon-button" data-action="open-palette" aria-label="Search (Ctrl+K)" title="Search (Ctrl+K)">' +
+      '      <button type="button" class="icon-button" data-action="open-palette" aria-label="Search · Ctrl+K" title="Search · Ctrl+K">' +
       '        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>' +
       '        <span class="button-label-desktop">Search</span> <kbd>Ctrl+K</kbd>' +
       "      </button>" +
@@ -285,7 +285,7 @@ window.PortfolioShell = (function buildPortfolioShell() {
       "      <div>" +
       '        <a class="brand-link" href="index.html" style="margin-bottom:0.8rem;">' +
       '          <span class="brand-mark" aria-hidden="true">&gt;_</span>' +
-      '          <span>' + escapeHtml(profile.fullName) + " (" + escapeHtml(profile.handle) + ")</span>" +
+      '          <span>' + escapeHtml(profile.fullName) + " &middot; @" + escapeHtml(profile.handle) + "</span>" +
       "        </a>" +
       '        <p style="font-size:var(--text-sm);max-width:38ch;margin-bottom:0;">' +
       "          Second-year Computer Science student at UTeM. I've used Linux for over five years and write small tools for it." +
@@ -302,9 +302,9 @@ window.PortfolioShell = (function buildPortfolioShell() {
       "      <div>" +
       '        <div class="footer-heading">Elsewhere</div>' +
       '        <ul class="footer-links">' +
-      '          <li><a href="' + profile.githubUrl + '" target="_blank" rel="noopener noreferrer">GitHub (@' + escapeHtml(profile.handle) + ")</a></li>" +
+      '          <li><a href="' + profile.githubUrl + '" target="_blank" rel="noopener noreferrer">GitHub &middot; @' + escapeHtml(profile.handle) + "</a></li>" +
       '          <li><a href="mailto:' + profile.email + '">' + escapeHtml(profile.email) + "</a></li>" +
-      '          <li><a href="#top" data-action="open-palette">Search (Ctrl+K)</a></li>' +
+      '          <li><a href="#top" data-action="open-palette">Search &middot; Ctrl+K</a></li>' +
       '          <li><a href="#top" data-action="open-a11y">Display settings</a></li>' +
       "        </ul>" +
       "      </div>" +
@@ -483,7 +483,7 @@ window.PortfolioShell = (function buildPortfolioShell() {
       },
       {
         group: "Actions",
-        label: "Copy email address (looicyun@gmail.com)",
+        label: "Copy email address · looicyun@gmail.com",
         meta: "Contact",
         keywords: "copy email mail contact",
         run: function copyEmailAction() {
@@ -493,7 +493,7 @@ window.PortfolioShell = (function buildPortfolioShell() {
       },
       {
         group: "Actions",
-        label: "Open GitHub profile (github.com/elseawhy)",
+        label: "Open GitHub profile · github.com/elseawhy",
         meta: "GitHub",
         keywords: "github profile repositories open source",
         run: function openGithub() {

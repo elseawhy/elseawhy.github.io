@@ -59,7 +59,7 @@ window.PortfolioData = (function buildPortfolioData() {
   const PROFILE_INFO = {
     fullName: "Looi Ching Yun",
     handle: "elseawhy",
-    institution: "Universiti Teknikal Malaysia Melaka (UTeM)",
+    institution: "Universiti Teknikal Malaysia Melaka, UTeM",
     programme: "Bachelor of Computer Science, majoring in networking",
     yearOfStudy: "Second year",
     location: "Malaysia",
@@ -83,7 +83,7 @@ window.PortfolioData = (function buildPortfolioData() {
       featured: true,
       summary: "A frecency tracker for Bash and Zsh that lets you jump to folders with cd and open files in your editor by typing part of their name.",
       problem: "I was tired of typing full paths, and the original rupa/z only tracks folders and makes you use a separate command instead of cd.",
-      solution: "I rewrote it into a silent background helper that tracks both folders (~/.lazydir) and files (~/.lazyfile) separately. Typing cd proj jumps to the best matching folder, and your editor opens the best matching file the same way.",
+      solution: "I rewrote it into a silent background helper that tracks folders in ~/.lazydir and files in ~/.lazyfile separately. Typing cd proj jumps to the best matching folder, and your editor opens the best matching file the same way.",
       highlights: "Automatically opens protected files with sudo -e while leaving normal files alone. Works out of the box in Bash and Zsh, pairs well with flyline, and comes with a man page.",
       techStack: ["Bash", "Zsh", "Tab completion"],
       repoUrl: "https://github.com/elseawhy/lazy"
@@ -121,7 +121,7 @@ window.PortfolioData = (function buildPortfolioData() {
       featured: true,
       summary: "A Bash plugin written in Rust that replaces readline with syntax highlighting, tooltips and fuzzy history search — an open-source project I actively contribute to.",
       problem: "Bash's default GNU readline has no live syntax highlighting, tooltips or modern fuzzy history search.",
-      solution: "Flyline (by HalFrgrd) replaces readline in Bash using Rust and Ratatui. I use it daily alongside lazy and have contributed multiple pull requests upstream.",
+      solution: "Flyline, created by HalFrgrd, replaces readline in Bash using Rust and Ratatui. I use it daily alongside lazy and have contributed multiple pull requests upstream.",
       highlights: "Written in Rust. Works smoothly with my lazy directory and file tracker.",
       techStack: ["Rust", "Bash", "Ratatui"],
       repoUrl: "https://github.com/elseawhy/flyline"
@@ -208,7 +208,7 @@ window.PortfolioData = (function buildPortfolioData() {
   const SKILLS = [
     { name: "Linux", level: "strong", detail: "Daily driver for over five years. Currently on CachyOS with Labwc." },
     { name: "Bash", level: "strong", detail: "Used for my main tools: lazy, krabby, xdg-mimic and mem." },
-    { name: "Self-hosting, Oracle Cloud & AWS", level: "comfortable", detail: "Ran a server on Oracle Cloud with Plex Media Server (for streaming music), Tailscale and Technitium DNS, plus a Raspberry Pi 3B+ with Docker and AWS web hosting." },
+    { name: "Self-hosting, Oracle Cloud & AWS", level: "comfortable", detail: "Ran a server on Oracle Cloud with Plex Media Server to stream music, Tailscale and Technitium DNS, plus a Raspberry Pi 3B+ with Docker and AWS web hosting." },
     { name: "Git", level: "comfortable", detail: "Used daily for my own repositories, forks and upstream pull requests." },
     { name: "Rust", level: "comfortable", detail: "Contributed pull requests to flyline and built krabby around Cargo and LLVM." },
     { name: "C++", level: "comfortable", detail: "Used for programming coursework at UTeM." },
@@ -229,11 +229,11 @@ window.PortfolioData = (function buildPortfolioData() {
     },
     stack: {
       question: "What do you work with?",
-      answer: "Linux and Bash are my strongest. I also have experience with Rust, C++, Java, SQL, REST APIs, Git, Docker, Oracle Cloud (Plex, Tailscale, Technitium DNS) and AWS web hosting."
+      answer: "Linux and Bash are my strongest. I also have experience with Rust, C++, Java, SQL, REST APIs, Git, Docker, AWS web hosting, and Oracle Cloud with Plex, Tailscale and Technitium DNS."
     },
     servers: {
       question: "What servers have you hosted?",
-      answer: "I started on a Raspberry Pi 3B+ in 2019 with Docker containers. Later I ran a Linux server on Oracle Cloud with Plex Media Server (for streaming music), Tailscale and Technitium DNS, and I've also used AWS for web hosting."
+      answer: "I started on a Raspberry Pi 3B+ in 2019 with Docker containers. Later I ran a Linux server on Oracle Cloud with Plex Media Server to stream music, Tailscale and Technitium DNS, and I've also used AWS for web hosting."
     },
     github: {
       question: "Where can I see your code?",

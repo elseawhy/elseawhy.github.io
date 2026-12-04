@@ -70,14 +70,14 @@
         appendLine("  projects        — List my public GitHub repos");
         appendLine("  skills          — Languages and tools I use");
         appendLine("  theme           — Switch dark / light theme");
-        appendLine("  open <page>     — Go to a page (about, academics, projects, linux, qualities, contact)");
+        appendLine("  open <page>     — Go to a page: about, academics, projects, linux, qualities, contact");
         appendLine("  clear           — Clear the terminal");
         return;
       }
 
       if (primaryCommand === "whoami") {
         const profile = window.PortfolioData.PROFILE_INFO;
-        appendLine(profile.fullName + " (@" + profile.handle + ")", "terminal-line-accent");
+        appendLine(profile.fullName + " · @" + profile.handle, "terminal-line-accent");
         appendLine("Second-year " + profile.programme + " student at " + profile.institution);
         appendLine("Daily Linux user for over 5 years.");
         appendLine("GitHub: " + profile.githubUrl);
@@ -85,8 +85,8 @@
       }
 
       if (primaryCommand === "uname") {
-        appendLine("Linux cachyos x86_64 GNU/Linux (CachyOS + Labwc)", "terminal-line-accent");
-        appendLine("Started on WSL (2018) -> Raspberry Pi 3B+ & dual-boot (2019) -> Linux full-time -> CachyOS today.");
+        appendLine("Linux cachyos x86_64 GNU/Linux · CachyOS + Labwc", "terminal-line-accent");
+        appendLine("Started on WSL in 2018 -> Raspberry Pi 3B+ & dual-boot in 2019 -> Linux full-time -> CachyOS today.");
         return;
       }
 
@@ -104,9 +104,9 @@
           appendLine(
             "• " +
               projectItem.shortTitle.padEnd(13, " ") +
-              " (" +
+              " · " +
               projectItem.language +
-              ") — " +
+              " — " +
               projectItem.summary
           );
         });
@@ -114,7 +114,7 @@
       }
 
       if (primaryCommand === "skills") {
-        appendLine("Strong:       Linux (CachyOS, Labwc), Bash");
+        appendLine("Strong:       Linux · CachyOS, Labwc, Bash");
         appendLine("Comfortable:  Rust, C++, Java, SQL, REST APIs, Git, Docker, Oracle Cloud, AWS");
         return;
       }
@@ -599,9 +599,9 @@
       const bodyText =
         "From: " +
         senderNameInput.value.trim() +
-        " (" +
+        " - " +
         senderEmailInput.value.trim() +
-        ")\nTopic: " +
+        "\nTopic: " +
         inquiryTopicSelect.value +
         "\n\n" +
         inquiryMessageInput.value.trim();
