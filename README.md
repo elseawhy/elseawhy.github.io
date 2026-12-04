@@ -12,12 +12,3 @@ Personal portfolio website for **Looi Ching Yun, `@elseawhy`** — second-year B
 6. `qualities.html` — How I approach work and my skills grouped into Strong, Comfortable and Learning.
 7. `contact.html` — Email, GitHub link, message form and common questions.
 
-## Deploying to GitHub Pages
-
-```bash
-cd ~/Git/elseawhy.github.io
-git add .
-git commit -m "Initial portfolio"
-git remote add origin https://github.com/elseawhy/elseawhy.github.io.git
-git push -u origin main
-```
