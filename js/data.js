@@ -199,8 +199,8 @@ window.PortfolioData = (function buildPortfolioData() {
 
   /* level: "strong" | "comfortable" | "learning" */
   const SKILLS = [
-    { name: "Linux", level: "strong", detail: "My daily OS for over five years. Currently running CachyOS with Labwc." },
-    { name: "Bash", level: "strong", detail: "Used for my main tools: lazy, krabby, xdg-mimic and mem." },
+    { name: "Linux", level: "strong", detail: "Daily Linux user for over five years — comfortable in the terminal, configuring systems and troubleshooting. Currently running CachyOS with Labwc." },
+    { name: "Bash", level: "comfortable", detail: "Used for my main tools: lazy, krabby, xdg-mimic and mem." },
     { name: "Self-hosting & Docker", level: "comfortable", detail: "Ran Docker containers on a Raspberry Pi 3B+ and self-hosted Plex Media Server for music streaming, Tailscale and Technitium DNS." },
     { name: "Git", level: "comfortable", detail: "Used daily for my own repositories, forks and upstream pull requests." },
     { name: "Rust", level: "comfortable", detail: "Contributed pull requests to flyline and built krabby around Cargo and LLVM." },
@@ -222,7 +222,7 @@ window.PortfolioData = (function buildPortfolioData() {
     },
     stack: {
       question: "What do you work with?",
-      answer: "Linux and Bash are what I'm strongest in. I also work with Rust, C++, Java, SQL, Git, Docker and self-hosting."
+      answer: "Linux is what I'm strongest in. I'm also comfortable with Bash, Rust, C++, Java, SQL, Git, Docker and self-hosting."
     },
     servers: {
       question: "What have you self-hosted?",

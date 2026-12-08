@@ -114,8 +114,8 @@
       }
 
       if (primaryCommand === "skills") {
-        appendLine("Strong:       Linux · CachyOS, Labwc, Bash");
-        appendLine("Comfortable:  Rust, C++, Java, SQL, Git, Docker, self-hosting");
+        appendLine("Strong:       Linux");
+        appendLine("Comfortable:  Bash, Rust, C++, Java, SQL, Git, Docker, self-hosting");
         return;
       }
 

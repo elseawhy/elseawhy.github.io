@@ -303,8 +303,8 @@
 }
 
 .timeline-item-muted .timeline-marker {
-  border-color: var(--accent-secondary);
-  box-shadow: 0 0 0 4px var(--accent-secondary-soft);
+  border-color: var(--ink-muted);
+  box-shadow: 0 0 0 4px var(--border-subtle);
 }
 
 .timeline-meta {
