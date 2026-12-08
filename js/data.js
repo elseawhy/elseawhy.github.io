@@ -97,7 +97,7 @@ window.PortfolioData = (function buildPortfolioData() {
       problem: "I wanted every Rust tool I install to be built with native CPU flags, Clang LTO and the lld linker, without typing the same long list of flags each time.",
       solution: "krabby is a single Bash script that sets those flags for every build. For crates with C or C++ dependencies, it tests whether cross-language LTO actually helps, then caches the result so the test only runs once per crate. krabby update checks crates.io and Git for newer versions and rebuilds anything that's out of date.",
       highlights: "Detects the host target automatically across x86_64, AArch64 and RISC-V. Supports pinning crates with krabby hold and comes with a man page.",
-      techStack: ["Bash", "Rust", "Cargo", "LLVM / Clang", "lld"],
+      techStack: ["Bash", "Cargo", "LLVM / Clang", "lld"],
       repoUrl: "https://github.com/elseawhy/krabby"
     },
     {
@@ -203,10 +203,10 @@ window.PortfolioData = (function buildPortfolioData() {
     { name: "Bash", level: "comfortable", detail: "Used for my main tools: lazy, krabby, xdg-mimic and mem." },
     { name: "Self-hosting & Docker", level: "comfortable", detail: "Ran Docker containers on a Raspberry Pi 3B+ and self-hosted Plex Media Server for music streaming, Tailscale and Technitium DNS." },
     { name: "Git", level: "comfortable", detail: "Used daily for my own repositories, forks and upstream pull requests." },
-    { name: "Rust", level: "comfortable", detail: "Contributed pull requests to flyline and built krabby around Cargo and LLVM." },
-    { name: "C++", level: "comfortable", detail: "Used for programming coursework at UTeM." },
-    { name: "Java", level: "comfortable", detail: "Object-oriented programming coursework at UTeM." },
-    { name: "SQL", level: "comfortable", detail: "Designing relational tables and writing SQL queries for coursework." }
+    { name: "Rust", level: "comfortable", detail: "Contributed pull requests to flyline." },
+    { name: "C++", level: "comfortable", detail: "Learned at UTeM through programming coursework." },
+    { name: "Java", level: "comfortable", detail: "Learned at UTeM through object-oriented programming coursework." },
+    { name: "SQL", level: "comfortable", detail: "Learned at UTeM — designing relational tables and writing SQL queries." }
   ];
 
   const SKILL_LEVEL_LABELS = {
