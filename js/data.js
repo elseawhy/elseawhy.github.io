@@ -59,7 +59,7 @@ window.PortfolioData = (function buildPortfolioData() {
   const PROFILE_INFO = {
     fullName: "Looi Ching Yun",
     handle: "elseawhy",
-    institution: "Universiti Teknikal Malaysia Melaka, UTeM",
+    institution: "Universiti Teknikal Malaysia Melaka",
     programme: "Bachelor of Computer Science, majoring in networking",
     yearOfStudy: "Second year",
     location: "Malaysia",
@@ -206,14 +206,14 @@ window.PortfolioData = (function buildPortfolioData() {
 
   /* level: "strong" | "comfortable" | "learning" */
   const SKILLS = [
-    { name: "Linux", level: "strong", detail: "Daily driver for over five years. Currently on CachyOS with Labwc." },
+    { name: "Linux", level: "strong", detail: "My daily OS for over five years. Currently running CachyOS with Labwc." },
     { name: "Bash", level: "strong", detail: "Used for my main tools: lazy, krabby, xdg-mimic and mem." },
-    { name: "Self-hosting, Oracle Cloud & AWS", level: "comfortable", detail: "Ran a server on Oracle Cloud with Plex Media Server to stream music, Tailscale and Technitium DNS, plus a Raspberry Pi 3B+ with Docker and AWS web hosting." },
+    { name: "Self-hosting, Oracle Cloud & AWS", level: "comfortable", detail: "Hosted a Linux server on Oracle Cloud with Plex Media Server for music streaming, Tailscale and Technitium DNS, plus Docker on a Raspberry Pi 3B+ and AWS web hosting." },
     { name: "Git", level: "comfortable", detail: "Used daily for my own repositories, forks and upstream pull requests." },
     { name: "Rust", level: "comfortable", detail: "Contributed pull requests to flyline and built krabby around Cargo and LLVM." },
     { name: "C++", level: "comfortable", detail: "Used for programming coursework at UTeM." },
-    { name: "Java", level: "comfortable", detail: "Object-oriented programming at UTeM." },
-    { name: "SQL & REST APIs", level: "comfortable", detail: "Designing relational database tables, writing SQL queries and working with REST APIs." }
+    { name: "Java", level: "comfortable", detail: "Object-oriented programming coursework at UTeM." },
+    { name: "SQL & REST APIs", level: "comfortable", detail: "Designing relational tables, writing SQL queries and working with REST APIs." }
   ];
 
   const SKILL_LEVEL_LABELS = {
@@ -225,19 +225,19 @@ window.PortfolioData = (function buildPortfolioData() {
   const FAQ_RESPONSES = {
     linux: {
       question: "How did you get into Linux?",
-      answer: "I started with WSL on my first laptop around 2018. In 2019 I got a Raspberry Pi 3B+ to mess with self-hosting and Docker, then started dual-booting not long after. Later I dropped Windows completely and ended up on CachyOS with Labwc."
+      answer: "I started with WSL on my first laptop around 2018. In 2019 I picked up a Raspberry Pi 3B+ to try out self-hosting and Docker, then started dual-booting not long after. Later I dropped Windows completely and ended up on CachyOS with Labwc."
     },
     stack: {
       question: "What do you work with?",
-      answer: "Linux and Bash are my strongest. I also have experience with Rust, C++, Java, SQL, REST APIs, Git, Docker, AWS web hosting, and Oracle Cloud with Plex, Tailscale and Technitium DNS."
+      answer: "Linux and Bash are what I'm strongest in. I also work with Rust, C++, Java, SQL, REST APIs, Git, Docker, AWS web hosting, and Oracle Cloud."
     },
     servers: {
       question: "What servers have you hosted?",
-      answer: "I started on a Raspberry Pi 3B+ in 2019 with Docker containers. Later I ran a Linux server on Oracle Cloud with Plex Media Server to stream music, Tailscale and Technitium DNS, and I've also used AWS for web hosting."
+      answer: "I started on a Raspberry Pi 3B+ in 2019 with Docker containers. Later I ran a Linux server on Oracle Cloud with Plex Media Server for music streaming, Tailscale and Technitium DNS, and I've also worked with AWS web hosting."
     },
     github: {
       question: "Where can I see your code?",
-      answer: "Everything on this site is public at github.com/elseawhy — my top projects are lazy and krabby, plus my contributions to flyline."
+      answer: "Everything on this site is public at github.com/elseawhy — mainly lazy, krabby and my contributions to flyline."
     }
   };
 

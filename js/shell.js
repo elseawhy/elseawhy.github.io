@@ -288,7 +288,7 @@ window.PortfolioShell = (function buildPortfolioShell() {
       '          <span>' + escapeHtml(profile.fullName) + " &middot; @" + escapeHtml(profile.handle) + "</span>" +
       "        </a>" +
       '        <p style="font-size:var(--text-sm);max-width:38ch;margin-bottom:0;">' +
-      "          Second-year Computer Science student at UTeM. I've used Linux for over five years and write small tools for it." +
+      "          Second-year Computer Science student at UTeM, majoring in networking. Daily Linux user and self-hosting tinkerer." +
       "        </p>" +
       "      </div>" +
       "      <div>" +
