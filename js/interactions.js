@@ -292,61 +292,15 @@
     const gridContainer = document.getElementById("projects-grid");
     const countIndicator = document.getElementById("projects-count");
     const searchInput = document.getElementById("projects-search");
-    const filterButtons = document.querySelectorAll("[data-project-filter]");
     if (!gridContainer) {
       return;
     }
 
-    let selectedFilter = "all";
     let searchKeyword = "";
-
-    function updateFilterChipCounts() {
-      const allProjects = window.PortfolioData.PROJECTS;
-      const countsByFilter = {
-        all: allProjects.length,
-        original: allProjects.filter(function isOriginal(item) {
-          return item.category === "original";
-        }).length,
-        fork: allProjects.filter(function isFork(item) {
-          return item.category === "fork";
-        }).length,
-        shell: allProjects.filter(function isShell(item) {
-          return item.languageGroup === "shell";
-        }).length,
-        other: allProjects.filter(function isOther(item) {
-          return item.languageGroup !== "shell";
-        }).length
-      };
-      const labelsByFilter = {
-        all: "All",
-        original: "My tools",
-        fork: "Forks & contributions",
-        shell: "Bash / Shell",
-        other: "Other languages"
-      };
-
-      filterButtons.forEach(function refreshChip(buttonElement) {
-        const filterKey = buttonElement.getAttribute("data-project-filter");
-        if (filterKey && Object.prototype.hasOwnProperty.call(countsByFilter, filterKey)) {
-          buttonElement.textContent = labelsByFilter[filterKey] + " \u00b7 " + countsByFilter[filterKey];
-        }
-      });
-    }
 
     function renderProjects() {
       const escapeHtml = window.PortfolioShell.escapeHtml;
-      updateFilterChipCounts();
       const filteredProjects = window.PortfolioData.PROJECTS.filter(function matchProject(projectItem) {
-        let matchesFilter = true;
-        if (selectedFilter === "original") {
-          matchesFilter = projectItem.category === "original";
-        } else if (selectedFilter === "fork") {
-          matchesFilter = projectItem.category === "fork";
-        } else if (selectedFilter === "shell") {
-          matchesFilter = projectItem.languageGroup === "shell";
-        } else if (selectedFilter === "other") {
-          matchesFilter = projectItem.languageGroup !== "shell";
-        }
         const searchableText = (
           projectItem.title +
           " " +
@@ -356,8 +310,7 @@
           " " +
           projectItem.techStack.join(" ")
         ).toLowerCase();
-        const matchesSearch = !searchKeyword || searchableText.includes(searchKeyword);
-        return matchesFilter && matchesSearch;
+        return !searchKeyword || searchableText.includes(searchKeyword);
       });
 
       if (countIndicator) {
@@ -369,20 +322,16 @@
         gridContainer.innerHTML =
           '<div class="card" style="grid-column:1/-1;text-align:center;padding:2.5rem;">' +
           "<h3>Nothing matched</h3>" +
-          "<p>Try another search term or switch back to All.</p>" +
-          '<button type="button" class="button button-primary button-sm" id="reset-project-filters">Show all</button>' +
+          "<p>Try another search term.</p>" +
+          '<button type="button" class="button button-primary button-sm" id="reset-project-filters">Clear search</button>' +
           "</div>";
-        const resetBtn = document.getElementById("reset-project-filters");
-        if (resetBtn) {
-          resetBtn.addEventListener("click", function resetAll() {
-            selectedFilter = "all";
+        const resetButton = document.getElementById("reset-project-filters");
+        if (resetButton) {
+          resetButton.addEventListener("click", function resetAll() {
             searchKeyword = "";
             if (searchInput) {
               searchInput.value = "";
             }
-            filterButtons.forEach(function resetChip(btn) {
-              btn.setAttribute("aria-pressed", String(btn.getAttribute("data-project-filter") === "all"));
-            });
             renderProjects();
           });
         }
@@ -504,17 +453,6 @@
 
       window.PortfolioShell.openModal("project-detail-modal");
     }
-
-    filterButtons.forEach(function bindProjectFilter(buttonElement) {
-      buttonElement.addEventListener("click", function handleFilterClick() {
-        selectedFilter = buttonElement.getAttribute("data-project-filter");
-        filterButtons.forEach(function syncChip(otherButton) {
-          otherButton.setAttribute("aria-pressed", String(otherButton === buttonElement));
-        });
-        renderProjects();
-        window.PortfolioShell.playSubtleTone(520);
-      });
-    });
 
     if (searchInput) {
       searchInput.addEventListener("input", function handleSearchInput() {

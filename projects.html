@@ -36,24 +36,15 @@
 
     <section class="section">
       <div class="container">
-        <!-- Filter & Search Toolbar -->
+        <!-- Search Toolbar -->
         <div class="filter-toolbar">
-          <div class="filter-chips" role="group" aria-label="Filter repositories">
-            <button type="button" class="filter-chip" data-project-filter="all" aria-pressed="true">All &middot; 7</button>
-            <button type="button" class="filter-chip" data-project-filter="original" aria-pressed="false">My tools &middot; 4</button>
-            <button type="button" class="filter-chip" data-project-filter="fork" aria-pressed="false">Forks &amp; contributions &middot; 3</button>
-            <button type="button" class="filter-chip" data-project-filter="shell" aria-pressed="false">Bash / Shell &middot; 5</button>
-            <button type="button" class="filter-chip" data-project-filter="other" aria-pressed="false">Other languages &middot; 2</button>
-          </div>
-          <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
-            <span id="projects-count" class="font-mono" style="font-size:var(--text-xs);color:var(--ink-muted);" aria-live="polite">
-              7 of 7 repositories
-            </span>
-            <div class="search-field">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-              <label class="skip-link" for="projects-search">Search repositories</label>
-              <input id="projects-search" type="search" placeholder="Search repositories..." autocomplete="off" />
-            </div>
+          <span id="projects-count" class="font-mono" style="font-size:var(--text-xs);color:var(--ink-muted);" aria-live="polite">
+            7 of 7 repositories
+          </span>
+          <div class="search-field">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <label class="skip-link" for="projects-search">Search repositories</label>
+            <input id="projects-search" type="search" placeholder="Search repositories..." autocomplete="off" />
           </div>
         </div>
 
