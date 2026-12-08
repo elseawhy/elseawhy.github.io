@@ -201,12 +201,12 @@ window.PortfolioData = (function buildPortfolioData() {
   const SKILLS = [
     { name: "Linux", level: "strong", detail: "My daily OS for over five years. Currently running CachyOS with Labwc." },
     { name: "Bash", level: "strong", detail: "Used for my main tools: lazy, krabby, xdg-mimic and mem." },
-    { name: "Self-hosting, Oracle Cloud & AWS", level: "comfortable", detail: "Hosted a Linux server on Oracle Cloud with Plex Media Server for music streaming, Tailscale and Technitium DNS, plus Docker on a Raspberry Pi 3B+ and AWS web hosting." },
+    { name: "Self-hosting & Docker", level: "comfortable", detail: "Ran Docker containers on a Raspberry Pi 3B+ and self-hosted Plex Media Server for music streaming, Tailscale and Technitium DNS." },
     { name: "Git", level: "comfortable", detail: "Used daily for my own repositories, forks and upstream pull requests." },
     { name: "Rust", level: "comfortable", detail: "Contributed pull requests to flyline and built krabby around Cargo and LLVM." },
     { name: "C++", level: "comfortable", detail: "Used for programming coursework at UTeM." },
     { name: "Java", level: "comfortable", detail: "Object-oriented programming coursework at UTeM." },
-    { name: "SQL & REST APIs", level: "comfortable", detail: "Designing relational tables, writing SQL queries and working with REST APIs." }
+    { name: "SQL", level: "comfortable", detail: "Designing relational tables and writing SQL queries for coursework." }
   ];
 
   const SKILL_LEVEL_LABELS = {
@@ -222,11 +222,11 @@ window.PortfolioData = (function buildPortfolioData() {
     },
     stack: {
       question: "What do you work with?",
-      answer: "Linux and Bash are what I'm strongest in. I also work with Rust, C++, Java, SQL, REST APIs, Git, Docker, AWS web hosting, and Oracle Cloud."
+      answer: "Linux and Bash are what I'm strongest in. I also work with Rust, C++, Java, SQL, Git, Docker and self-hosting."
     },
     servers: {
-      question: "What servers have you hosted?",
-      answer: "I started on a Raspberry Pi 3B+ in 2019 with Docker containers. Later I ran a Linux server on Oracle Cloud with Plex Media Server for music streaming, Tailscale and Technitium DNS, and I've also worked with AWS web hosting."
+      question: "What have you self-hosted?",
+      answer: "I started on a Raspberry Pi 3B+ in 2019 with Docker containers, and I've also self-hosted Plex Media Server for music streaming, Tailscale and Technitium DNS on a Linux server."
     },
     github: {
       question: "Where can I see your code?",
