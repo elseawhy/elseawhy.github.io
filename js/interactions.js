@@ -70,7 +70,7 @@
         appendLine("  projects        — List my public GitHub repos");
         appendLine("  skills          — Languages and tools I use");
         appendLine("  theme           — Switch dark / light theme");
-        appendLine("  open <page>     — Go to a page: about, academics, projects, linux, qualities, contact");
+        appendLine("  open <page>     — Go to a page: about, academics, projects, qualities, contact");
         appendLine("  clear           — Clear the terminal");
         return;
       }
@@ -139,7 +139,6 @@
           about: "about.html",
           academics: "academics.html",
           projects: "projects.html",
-          linux: "linux.html",
           qualities: "qualities.html",
           contact: "contact.html"
         };
@@ -150,7 +149,7 @@
             window.location.href = resolvedUrl;
           }, 220);
         } else {
-          appendLine("Pick one of: about, academics, projects, linux, qualities, contact.", "terminal-line-muted");
+          appendLine("Pick one of: about, academics, projects, qualities, contact.", "terminal-line-muted");
         }
         return;
       }

@@ -34,13 +34,6 @@ window.PortfolioData = (function buildPortfolioData() {
       description: "My public GitHub repositories and open-source contributions."
     },
     {
-      id: "linux",
-      fileName: "linux.html",
-      label: "Linux",
-      title: "Linux",
-      description: "How I got into Linux and what I use it for today."
-    },
-    {
       id: "qualities",
       fileName: "qualities.html",
       label: "Qualities",

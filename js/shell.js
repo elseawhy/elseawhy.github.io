@@ -267,12 +267,12 @@ window.PortfolioShell = (function buildPortfolioShell() {
       return;
     }
     const profile = window.PortfolioData.PROFILE_INFO;
-    const navigationLinks = window.PortfolioData.SITE_PAGES.slice(0, 4)
+    const navigationLinks = window.PortfolioData.SITE_PAGES.slice(0, 3)
       .map(function buildLink(pageItem) {
         return '<li><a href="' + pageItem.fileName + '">' + escapeHtml(pageItem.label) + "</a></li>";
       })
       .join("");
-    const exploreLinks = window.PortfolioData.SITE_PAGES.slice(4)
+    const exploreLinks = window.PortfolioData.SITE_PAGES.slice(3)
       .map(function buildLink(pageItem) {
         return '<li><a href="' + pageItem.fileName + '">' + escapeHtml(pageItem.label) + "</a></li>";
       })
