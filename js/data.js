@@ -17,7 +17,7 @@ window.PortfolioData = (function buildPortfolioData() {
       fileName: "about.html",
       label: "About",
       title: "About me",
-      description: "Who I am, what I study and what I work with."
+      description: "Who I am, my Linux journey, daily setup and self-hosting."
     },
     {
       id: "academics",
