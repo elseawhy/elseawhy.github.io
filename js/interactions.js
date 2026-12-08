@@ -9,6 +9,7 @@
     if (activePage === "home") {
       initHomeTerminal();
       renderFeaturedProjectsPreview();
+      syncHomeRepositoryCounts();
     }
     if (activePage === "about") {
       initWorkflowTabs();
@@ -195,10 +196,11 @@
 
     previewContainer.innerHTML = featuredItems
       .map(function buildFeaturedCard(projectItem) {
+        const starSuffix = projectItem.stars > 0 ? " &middot; &#9733; " + projectItem.stars : "";
         return (
           '<article class="card card-interactive" style="display:flex;flex-direction:column;gap:0.85rem;">' +
           '  <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">' +
-          '    <span class="badge badge-accent">' + escapeHtml(projectItem.categoryLabel) + "</span>" +
+          '    <span class="badge badge-accent">' + escapeHtml(projectItem.categoryLabel) + starSuffix + "</span>" +
           '    <span class="badge">' + escapeHtml(projectItem.language) + "</span>" +
           "  </div>" +
           '  <h3 style="margin:0;">' + escapeHtml(projectItem.shortTitle) + "</h3>" +
@@ -219,6 +221,27 @@
         );
       })
       .join("");
+  }
+
+  function syncHomeRepositoryCounts() {
+    if (!window.PortfolioData || typeof window.PortfolioData.syncGithubProjects !== "function") {
+      return;
+    }
+    window.PortfolioData.syncGithubProjects().then(function handleHomeSync(syncResult) {
+      if (!syncResult || !syncResult.synced) {
+        return;
+      }
+      const totalRepositories = window.PortfolioData.PROJECTS.length;
+      const metricValueElement = document.getElementById("home-repo-count");
+      if (metricValueElement) {
+        metricValueElement.textContent = totalRepositories + " repos";
+      }
+      const allProjectsLink = document.getElementById("home-all-projects-link");
+      if (allProjectsLink) {
+        allProjectsLink.textContent = "All " + totalRepositories + " projects \u2192";
+      }
+      renderFeaturedProjectsPreview();
+    });
   }
 
   /* ------------------------------------------------------------------------
@@ -277,8 +300,42 @@
     let selectedFilter = "all";
     let searchKeyword = "";
 
+    function updateFilterChipCounts() {
+      const allProjects = window.PortfolioData.PROJECTS;
+      const countsByFilter = {
+        all: allProjects.length,
+        original: allProjects.filter(function isOriginal(item) {
+          return item.category === "original";
+        }).length,
+        fork: allProjects.filter(function isFork(item) {
+          return item.category === "fork";
+        }).length,
+        shell: allProjects.filter(function isShell(item) {
+          return item.languageGroup === "shell";
+        }).length,
+        other: allProjects.filter(function isOther(item) {
+          return item.languageGroup !== "shell";
+        }).length
+      };
+      const labelsByFilter = {
+        all: "All",
+        original: "My tools",
+        fork: "Forks & contributions",
+        shell: "Bash / Shell",
+        other: "Other languages"
+      };
+
+      filterButtons.forEach(function refreshChip(buttonElement) {
+        const filterKey = buttonElement.getAttribute("data-project-filter");
+        if (filterKey && Object.prototype.hasOwnProperty.call(countsByFilter, filterKey)) {
+          buttonElement.textContent = labelsByFilter[filterKey] + " \u00b7 " + countsByFilter[filterKey];
+        }
+      });
+    }
+
     function renderProjects() {
       const escapeHtml = window.PortfolioShell.escapeHtml;
+      updateFilterChipCounts();
       const filteredProjects = window.PortfolioData.PROJECTS.filter(function matchProject(projectItem) {
         let matchesFilter = true;
         if (selectedFilter === "original") {
@@ -287,8 +344,8 @@
           matchesFilter = projectItem.category === "fork";
         } else if (selectedFilter === "shell") {
           matchesFilter = projectItem.languageGroup === "shell";
-        } else if (selectedFilter === "rust-ts") {
-          matchesFilter = projectItem.languageGroup === "rust-ts";
+        } else if (selectedFilter === "other") {
+          matchesFilter = projectItem.languageGroup !== "shell";
         }
         const searchableText = (
           projectItem.title +
@@ -380,27 +437,57 @@
 
       modalTitle.textContent = projectItem.title;
 
+      const starBadgeHtml =
+        projectItem.stars > 0
+          ? '  <span class="badge">&#9733; ' + escapeHtml(String(projectItem.stars)) + "</span>"
+          : "";
+      const licenseBadgeHtml = projectItem.license
+        ? '  <span class="badge">' + escapeHtml(projectItem.license) + "</span>"
+        : "";
+      const homepageLinkHtml = projectItem.homepage
+        ? '  <a class="button button-secondary button-sm" href="' + escapeHtml(projectItem.homepage) + '" target="_blank" rel="noopener noreferrer">Website &nearr;</a>'
+        : "";
+
+      let detailSectionsHtml = "";
+      if (projectItem.problem && projectItem.solution) {
+        detailSectionsHtml =
+          '<div class="grid-2" style="margin-bottom:1rem;">' +
+          '  <div class="card" style="background:var(--surface-subtle);">' +
+          '    <div class="eyebrow" style="margin-bottom:0.35rem;">Why I built / forked it</div>' +
+          '    <p style="margin:0;font-size:var(--text-sm);">' + escapeHtml(projectItem.problem) + "</p>" +
+          "  </div>" +
+          '  <div class="card" style="background:var(--surface-subtle);">' +
+          '    <div class="eyebrow" style="margin-bottom:0.35rem;">How it works</div>' +
+          '    <p style="margin:0;font-size:var(--text-sm);">' + escapeHtml(projectItem.solution) + "</p>" +
+          "  </div>" +
+          "</div>" +
+          (projectItem.highlights
+            ? '<div class="card" style="background:var(--accent-primary-soft);border-color:var(--border-accent);margin-bottom:1rem;">' +
+              '  <div class="eyebrow" style="margin-bottom:0.35rem;">Details</div>' +
+              '  <p style="margin:0;font-size:var(--text-sm);color:var(--ink-primary);">' + escapeHtml(projectItem.highlights) + "</p>" +
+              "</div>"
+            : "");
+      } else {
+        const updatedLine = projectItem.updatedAt
+          ? "Last pushed on " + escapeHtml(projectItem.updatedAt) + "."
+          : "Loaded directly from GitHub.";
+        detailSectionsHtml =
+          '<div class="card" style="background:var(--surface-subtle);margin-bottom:1rem;">' +
+          '  <div class="eyebrow" style="margin-bottom:0.35rem;">GitHub repository</div>' +
+          '  <p style="margin:0;font-size:var(--text-sm);">' + updatedLine + " View the source code and README directly on GitHub.</p>" +
+          "</div>";
+      }
+
       modalBody.innerHTML =
         '<div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1rem;">' +
         '  <span class="badge ' + (projectItem.isFork ? "badge-amber" : "badge-accent") + '">' + escapeHtml(projectItem.categoryLabel) + "</span>" +
         '  <span class="badge">' + escapeHtml(projectItem.language) + "</span>" +
-        '  <span class="badge">' + escapeHtml(projectItem.year) + "</span>" +
+        (projectItem.year ? '  <span class="badge">' + escapeHtml(projectItem.year) + "</span>" : "") +
+        starBadgeHtml +
+        licenseBadgeHtml +
         "</div>" +
         '<p style="margin-bottom:1rem;">' + escapeHtml(projectItem.summary) + "</p>" +
-        '<div class="grid-2" style="margin-bottom:1rem;">' +
-        '  <div class="card" style="background:var(--surface-subtle);">' +
-        '    <div class="eyebrow" style="margin-bottom:0.35rem;">Why I built / forked it</div>' +
-        '    <p style="margin:0;font-size:var(--text-sm);">' + escapeHtml(projectItem.problem) + "</p>" +
-        "  </div>" +
-        '  <div class="card" style="background:var(--surface-subtle);">' +
-        '    <div class="eyebrow" style="margin-bottom:0.35rem;">How it works</div>' +
-        '    <p style="margin:0;font-size:var(--text-sm);">' + escapeHtml(projectItem.solution) + "</p>" +
-        "  </div>" +
-        "</div>" +
-        '<div class="card" style="background:var(--accent-primary-soft);border-color:var(--border-accent);margin-bottom:1rem;">' +
-        '  <div class="eyebrow" style="margin-bottom:0.35rem;">Details</div>' +
-        '  <p style="margin:0;font-size:var(--text-sm);color:var(--ink-primary);">' + escapeHtml(projectItem.highlights) + "</p>" +
-        "</div>" +
+        detailSectionsHtml +
         '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;">' +
         '  <ul class="tag-list">' +
         projectItem.techStack
@@ -409,7 +496,10 @@
           })
           .join("") +
         "  </ul>" +
-        '  <a class="button button-primary button-sm" href="' + escapeHtml(projectItem.repoUrl) + '" target="_blank" rel="noopener noreferrer">Open on GitHub &nearr;</a>' +
+        '  <div class="button-group">' +
+        homepageLinkHtml +
+        '    <a class="button button-primary button-sm" href="' + escapeHtml(projectItem.repoUrl) + '" target="_blank" rel="noopener noreferrer">Open on GitHub &nearr;</a>' +
+        "  </div>" +
         "</div>";
 
       window.PortfolioShell.openModal("project-detail-modal");
@@ -440,9 +530,10 @@
       }
     });
 
-    renderProjects();
-
-    if (window.location.hash) {
+    function openMatchingHashProject() {
+      if (!window.location.hash) {
+        return false;
+      }
       const hashProjectId = decodeURIComponent(window.location.hash.slice(1));
       const matched = window.PortfolioData.PROJECTS.find(function checkHash(item) {
         return item.id === hashProjectId;
@@ -451,7 +542,24 @@
         window.setTimeout(function openFromHash() {
           openProjectModal(matched.id);
         }, 120);
+        return true;
       }
+      return false;
+    }
+
+    renderProjects();
+    const openedFromCuratedHash = openMatchingHashProject();
+
+    if (typeof window.PortfolioData.syncGithubProjects === "function") {
+      window.PortfolioData.syncGithubProjects().then(function handleProjectSync(syncResult) {
+        if (!syncResult || !syncResult.synced) {
+          return;
+        }
+        renderProjects();
+        if (!openedFromCuratedHash) {
+          openMatchingHashProject();
+        }
+      });
     }
   }
 

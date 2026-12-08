@@ -105,7 +105,7 @@ window.PortfolioData = (function buildPortfolioData() {
       title: "flyline",
       shortTitle: "flyline",
       category: "fork",
-      languageGroup: "rust-ts",
+      languageGroup: "other",
       categoryLabel: "Contributor",
       language: "Rust",
       isFork: true,
@@ -181,7 +181,7 @@ window.PortfolioData = (function buildPortfolioData() {
       title: "patreon-dl",
       shortTitle: "patreon-dl",
       category: "fork",
-      languageGroup: "rust-ts",
+      languageGroup: "other",
       categoryLabel: "Fork",
       language: "TypeScript",
       isFork: true,
@@ -234,12 +234,253 @@ window.PortfolioData = (function buildPortfolioData() {
     }
   };
 
+  const GITHUB_SYNC_SETTINGS = {
+    username: "elseawhy",
+    cacheStorageKey: "elseawhy_github_repos_cache_v1",
+    cacheDurationMs: 30 * 60 * 1000,
+    excludedRepositoryNames: ["elseawhy.github.io", "elseawhy"]
+  };
+
+  let activeSyncPromise = null;
+
+  function isShellLanguage(languageName) {
+    const normalizedLanguage = String(languageName || "").toLowerCase();
+    return (
+      normalizedLanguage === "shell" ||
+      normalizedLanguage === "bash" ||
+      normalizedLanguage === "zsh" ||
+      normalizedLanguage === "fish"
+    );
+  }
+
+  function extractRepositoryYear(repositoryRecord) {
+    const timestampValue = repositoryRecord.pushed_at || repositoryRecord.updated_at || repositoryRecord.created_at || "";
+    return timestampValue ? String(timestampValue).slice(0, 4) : "";
+  }
+
+  function formatRepositoryDate(repositoryRecord) {
+    const timestampValue = repositoryRecord.pushed_at || repositoryRecord.updated_at || "";
+    return timestampValue ? String(timestampValue).slice(0, 10) : "";
+  }
+
+  function buildTechStackFromGithub(repositoryRecord) {
+    const stackItems = [];
+    if (repositoryRecord.language) {
+      stackItems.push(repositoryRecord.language);
+    }
+    if (Array.isArray(repositoryRecord.topics)) {
+      repositoryRecord.topics.forEach(function appendTopic(topicName) {
+        if (stackItems.length >= 4) {
+          return;
+        }
+        const alreadyPresent = stackItems.some(function checkDuplicate(existingTag) {
+          return existingTag.toLowerCase() === String(topicName).toLowerCase();
+        });
+        if (!alreadyPresent) {
+          stackItems.push(String(topicName));
+        }
+      });
+    }
+    return stackItems.length ? stackItems : ["GitHub"];
+  }
+
+  function buildFallbackSummary(repositoryRecord) {
+    if (repositoryRecord.description && String(repositoryRecord.description).trim()) {
+      return String(repositoryRecord.description).trim();
+    }
+    if (repositoryRecord.language) {
+      return "Public " + repositoryRecord.language + " repository on GitHub.";
+    }
+    return "Public repository on GitHub.";
+  }
+
+  function extractLicenseLabel(repositoryRecord) {
+    if (
+      repositoryRecord.license &&
+      repositoryRecord.license.spdx_id &&
+      repositoryRecord.license.spdx_id !== "NOASSERTION"
+    ) {
+      return repositoryRecord.license.spdx_id;
+    }
+    return "";
+  }
+
+  function mergeGithubRepositories(githubRepositories) {
+    const excludedSet = new Set(
+      GITHUB_SYNC_SETTINGS.excludedRepositoryNames.map(function lowerName(repoName) {
+        return repoName.toLowerCase();
+      })
+    );
+
+    const githubLookup = new Map();
+    githubRepositories.forEach(function indexRepository(repositoryRecord) {
+      if (!repositoryRecord || !repositoryRecord.name || repositoryRecord.private) {
+        return;
+      }
+      const lowerRepoName = String(repositoryRecord.name).toLowerCase();
+      if (excludedSet.has(lowerRepoName)) {
+        return;
+      }
+      githubLookup.set(lowerRepoName, repositoryRecord);
+    });
+
+    const matchedKeys = new Set();
+    const mergedProjects = PROJECTS.filter(function keepCurated(projectItem) {
+      return !projectItem.isFromGithubOnly;
+    }).map(function enrichCuratedProject(curatedProject) {
+      const lookupKey = String(curatedProject.title || curatedProject.id).toLowerCase();
+      const matchingRepo = githubLookup.get(lookupKey);
+      if (!matchingRepo) {
+        return curatedProject;
+      }
+      matchedKeys.add(lookupKey);
+      return Object.assign({}, curatedProject, {
+        stars: typeof matchingRepo.stargazers_count === "number" ? matchingRepo.stargazers_count : curatedProject.stars,
+        year: extractRepositoryYear(matchingRepo) || curatedProject.year,
+        updatedAt: formatRepositoryDate(matchingRepo),
+        repoUrl: matchingRepo.html_url || curatedProject.repoUrl,
+        homepage: matchingRepo.homepage || "",
+        license: extractLicenseLabel(matchingRepo)
+      });
+    });
+
+    githubRepositories.forEach(function appendNewRepository(repositoryRecord) {
+      if (!repositoryRecord || !repositoryRecord.name || repositoryRecord.private || repositoryRecord.archived) {
+        return;
+      }
+      const lookupKey = String(repositoryRecord.name).toLowerCase();
+      if (excludedSet.has(lookupKey) || matchedKeys.has(lookupKey)) {
+        return;
+      }
+      const languageLabel = repositoryRecord.language || "Code";
+      const isForkRepository = Boolean(repositoryRecord.fork);
+      mergedProjects.push({
+        id: lookupKey.replace(/[^a-z0-9-]+/g, "-"),
+        title: repositoryRecord.name,
+        shortTitle: repositoryRecord.name,
+        category: isForkRepository ? "fork" : "original",
+        languageGroup: isShellLanguage(languageLabel) ? "shell" : "other",
+        categoryLabel: isForkRepository ? "Fork" : "My project",
+        language: languageLabel,
+        isFork: isForkRepository,
+        stars: typeof repositoryRecord.stargazers_count === "number" ? repositoryRecord.stargazers_count : 0,
+        year: extractRepositoryYear(repositoryRecord),
+        updatedAt: formatRepositoryDate(repositoryRecord),
+        featured: false,
+        summary: buildFallbackSummary(repositoryRecord),
+        techStack: buildTechStackFromGithub(repositoryRecord),
+        repoUrl: repositoryRecord.html_url,
+        homepage: repositoryRecord.homepage || "",
+        license: extractLicenseLabel(repositoryRecord),
+        isFromGithubOnly: true
+      });
+    });
+
+    PROJECTS.splice(0, PROJECTS.length);
+    mergedProjects.forEach(function pushMergedItem(mergedItem) {
+      PROJECTS.push(mergedItem);
+    });
+    return PROJECTS;
+  }
+
+  function readCachedRepositories() {
+    try {
+      const storedRaw = window.localStorage.getItem(GITHUB_SYNC_SETTINGS.cacheStorageKey);
+      if (!storedRaw) {
+        return null;
+      }
+      const parsedCache = JSON.parse(storedRaw);
+      if (
+        !parsedCache ||
+        !Array.isArray(parsedCache.repositories) ||
+        Date.now() - parsedCache.cachedAt > GITHUB_SYNC_SETTINGS.cacheDurationMs
+      ) {
+        return null;
+      }
+      return parsedCache.repositories;
+    } catch (storageError) {
+      return null;
+    }
+  }
+
+  function writeCachedRepositories(repositories) {
+    try {
+      window.localStorage.setItem(
+        GITHUB_SYNC_SETTINGS.cacheStorageKey,
+        JSON.stringify({
+          cachedAt: Date.now(),
+          repositories: repositories
+        })
+      );
+    } catch (storageError) {
+      // Ignore storage restrictions gracefully
+    }
+  }
+
+  function syncGithubProjects() {
+    if (activeSyncPromise) {
+      return activeSyncPromise;
+    }
+
+    const cachedRepositories = readCachedRepositories();
+    if (cachedRepositories) {
+      mergeGithubRepositories(cachedRepositories);
+      activeSyncPromise = Promise.resolve({
+        projects: PROJECTS,
+        synced: true,
+        fromCache: true
+      });
+      return activeSyncPromise;
+    }
+
+    if (typeof window.fetch !== "function" || window.location.protocol === "file:") {
+      activeSyncPromise = Promise.resolve({
+        projects: PROJECTS,
+        synced: false,
+        fromCache: false
+      });
+      return activeSyncPromise;
+    }
+
+    const apiEndpoint =
+      "https://api.github.com/users/" +
+      encodeURIComponent(GITHUB_SYNC_SETTINGS.username) +
+      "/repos?per_page=100&sort=updated";
+
+    activeSyncPromise = window
+      .fetch(apiEndpoint, {
+        headers: {
+          Accept: "application/vnd.github+json"
+        }
+      })
+      .then(function parseGithubResponse(response) {
+        if (!response.ok) {
+          throw new Error("GitHub API status " + response.status);
+        }
+        return response.json();
+      })
+      .then(function applyGithubData(repositories) {
+        if (!Array.isArray(repositories)) {
+          return { projects: PROJECTS, synced: false, fromCache: false };
+        }
+        writeCachedRepositories(repositories);
+        mergeGithubRepositories(repositories);
+        return { projects: PROJECTS, synced: true, fromCache: false };
+      })
+      .catch(function handleSyncFailure() {
+        return { projects: PROJECTS, synced: false, fromCache: false };
+      });
+
+    return activeSyncPromise;
+  }
+
   return {
     SITE_PAGES,
     PROFILE_INFO,
     PROJECTS,
     SKILLS,
     SKILL_LEVEL_LABELS,
-    FAQ_RESPONSES
+    FAQ_RESPONSES,
+    syncGithubProjects
   };
 })();
